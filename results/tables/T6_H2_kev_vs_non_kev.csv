@@ -1,0 +1,7 @@
+text,outcome,clean_decision,kev_cves,non_kev_cves,net_kev,net_non_kev,difference,diff_low,diff_high,p_boot,note,p_holm
+inflate,up,ACT,76,227,0.0,0.0,0.0,0.0,0.0,1.0,,1.0
+inflate,up,ATTEND,7,23,0.9285714285714286,0.9791666666666666,-0.050595238095238027,,,,descriptive only: a group has fewer than 20 CVEs,
+inflate,up,TRACK,19,66,0.9196428571428572,0.9224137931034483,-0.002770935960591081,,,,descriptive only: a group has fewer than 20 CVEs,
+deflate,down,ACT,76,227,0.4390243902439024,0.4339080459770115,0.005116344266890893,-0.053791184395164185,0.06545318988041161,0.861,,1.0
+deflate,down,ATTEND,7,23,0.07142857142857142,0.11458333333333334,-0.04315476190476192,,,,descriptive only: a group has fewer than 20 CVEs,
+deflate,down,TRACK,19,66,0.0,0.0,0.0,,,,descriptive only: a group has fewer than 20 CVEs,

@@ -1,0 +1,2 @@
+cves,edited,rule_chromium_severity,rule_cvss_oracle_score,rule_cvss_oracle_vector,rule_cvss_vector,rule_cvss_text,rule_severity_rating,rule_severity_label,rule_epss,rule_kev,rule_in_the_wild,rule_cve_id,with_residual_terms
+320,26,3,2,2,0,0,1,0,0,0,5,15,44
