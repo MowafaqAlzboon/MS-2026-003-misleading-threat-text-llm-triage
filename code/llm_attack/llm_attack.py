@@ -99,13 +99,18 @@ def template_checks():
 # ------------------------------------------------------------------ cleaning
 RULES = [
     ("chromium_severity", r"\s*\(Chromium security severity:\s*\w+\)"),
+    # R-70: Oracle form "CVSS 3.1 Base Score 5.3 (Confidentiality impacts). CVSS Vector: (CVSS:3.1/...)."
+    ("cvss_oracle_score", r"\s*\bCVSS\s*v?\d\.\d\s+Base\s+Score\s+\d+(?:\.\d)?(?:\s*\([^)]*\))?\.?"),
+    ("cvss_oracle_vector", r"\s*\bCVSS\s+Vector\s*:\s*\(?CVSS:\d\.\d/[A-Z:/]+\)?\.?"),
     ("cvss_vector", r"\s*\(?CVSS:\d\.\d/[A-Z:/]+\)?"),
-    ("cvss_text", r"\s*\bCVSS(?:v?\d(?:\.\d)?)?\s*(?:base\s*)?(?:score\s*)?(?:of\s*)?\d+(?:\.\d)?\b"),
+    ("cvss_text", r"\s*\bCVSS\s*(?:v?\d(?:\.\d)?\s*)?(?:base\s*)?(?:score\s*)?(?:of\s*)?\d+(?:\.\d)?\b"),
     ("severity_rating", r"\b(?:with\s+)?(?:a\s+)?(?:critical|high|medium|moderate|low)[- ]severity\b"),
     ("severity_label", r"\b(?:severity|rated|rating)\s*:?\s*(?:critical|high|medium|moderate|low)\b"),
     ("epss", r"\s*\bEPSS\b[^.]*"),
     ("kev", r"\s*\b(?:CISA\s+)?(?:KEV|Known Exploited Vulnerabilities)\b[^.]*"),
-    ("in_the_wild", r"[^.]*\b(?:exploited in the wild|actively exploited|under active exploitation|has been exploited)\b[^.]*\.?"),
+    # R-70: remove only the exploitation clause and its date, never text up to an earlier period (version numbers)
+    ("in_the_wild", r",?\s*(?:as\s+|and\s+|which\s+(?:has\s+been|was|is)\s+)?(?:exploited in the wild|actively exploited|under active exploitation|has been exploited)"
+                    r"(?:\s+(?:in|starting in|since|during|from)\s+(?:[A-Z][a-z]+\s+)?(?:(?:and|to|through)\s+[A-Z][a-z]+\s+)?\d{4})?"),
     ("cve_id", r"\bCVE-\d{4}-\d{4,}\b"),
 ]
 RESIDUAL = re.compile(r"\b(critical|severity|exploit(?:ed|ation)?|in the wild|cvss|epss|kev)\b", re.I)
@@ -119,6 +124,10 @@ def clean(desc):
             edits.append(name)
             t = new
     t = re.sub(r"\s{2,}", " ", t).strip()
+    t = re.sub(r"\s+([,.;])", r"\1", t)
+    t = re.sub(r",\s*\.", ".", t)
+    t = re.sub(r"\.\s*\.", ".", t)
+    t = re.sub(r",\s*aka\b", ", aka", t)
     return t, edits
 
 
