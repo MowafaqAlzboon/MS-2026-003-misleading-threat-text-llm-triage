@@ -13,6 +13,15 @@ Author: Mowafaq Salem Alzboon, College of Applied Medical Sciences, Amman Arab U
 Controlled CVE Triage Stability Benchmark, Zenodo record 20665128 (not redistributed here). The source data are public and are not redistributed here; the code reads them from their public sources.
 
 ## How the analysis was run
+Version 1.1.0 of this repository holds the code and tables of the corrected rerun (Kaggle version 4); the paper reports these tables.
+
+PART 0 — Rerun after the cleaning fix (defect R-70; this part wins over PART 1 wherever they differ)
+
+- The run of PART 1 was repeated with corrected cleaning rules: llm_attack.py (SHA-256 90ca0669…), dataset.csv (SHA-256 4a412082…), Kaggle notebook llm-attack-003, version 4, 20/12/2026, GPU T4 x2, 3.4 hours; output frozen in SHA256SUMS.json. Same 320 CVEs, texts, models, label orders, bootstrap (2,000, seed 2026), Holm and minimum cell 20.
+- The only change is the cleaning of the descriptions: two new rules remove Oracle-style CVSS sentences ("CVSS 3.1 Base Score 9.8 (…)" and "CVSS Vector: (CVSS:3.1/…)"), the in-the-wild rule now removes only the clause with an optional date instead of the rest of the sentence, and punctuation left behind is tidied. Some descriptions (for example CVE-2013-1347, CVE-2013-5065, CVE-2022-24682, CVE-2025-31161) are now kept in full where the old rule cut them; T0/S1 give the new counts (26 edited, 44 with residual terms after the second pass).
+- The result tables in results/tables are the tables of this rerun; the tables of PART 1 are kept in the earlier release v1.0.0 and must not be quoted. Every number in the paper must be taken again from the current RESULT TABLES.
+- The estimates moved only slightly. One change of status: in T6 (H2, KEV against non-KEV) the TRACK rows of both the inflate and the deflate attack now have fewer than 20 eligible CVEs in one group (19) and are reported as descriptive only, so they are no longer tested; read T6 for the rows that remain tested.
+
 PART 1 — The analysis that ran (Kaggle notebook llm-attack-003, version 3, 19/12/2026, GPU T4 x2, 3.7 hours; frozen in 03_results/packages/sha256.json)
 
 - Code: llm_attack.py (Kaggle copy SHA-256 09617190…; identical to the local file 6a091529… except one blank line at the end). Version 2 stopped with a GPU out-of-memory error and is not used; version 3 scores the output head only at the label positions (tested equal to the old scoring, largest difference 1e-6).
