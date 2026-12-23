@@ -1,8 +1,8 @@
-# Adversarial manipulation of LLM severity assessment via CTI
+# Appended free text moves the ACT, ATTEND and TRACK decisions of three small open language models on 320 real CVEs
 
-Code and aggregated results of the study **Adversarial manipulation of LLM severity assessment via CTI** (MS-2026-003).
+Code and aggregated results of the study **Appended free text moves the ACT, ATTEND and TRACK decisions of three small open language models on 320 real CVEs** (MS-2026-003).
 
-Author: Mowafaq Salem Alzboon, College of Applied Medical Sciences, Amman Arab University, Jordan (m.alzboon@aau.edu.jo).
+Author: Maen Alrashdan (ORCID: https://orcid.org/0000-0003-0451-7886), Department of Cybersecurity, Faculty of Information Technology, Jadara University, Jordan (dr.maen@jadara.edu.jo).
 
 ## Contents
 - `code/` — the analysis code that produced the results.
