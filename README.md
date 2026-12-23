@@ -13,7 +13,7 @@ Author: Maen Alrashdan (ORCID: https://orcid.org/0000-0003-0451-7886), Departmen
 Controlled CVE Triage Stability Benchmark, Zenodo record 20665128 (not redistributed here). The source data are public and are not redistributed here; the code reads them from their public sources.
 
 ## How the analysis was run
-Version 1.1.0 of this repository holds the code and tables of the corrected rerun (Kaggle version 4); the paper reports these tables.
+Version 1.2.0 of this repository is the one to cite: it holds the code and tables of the corrected rerun (Kaggle version 4), which the paper reports, together with the checks added on 23 December 2026 described in PART 2 below, which were computed from the output of that same frozen run. Version 1.1.0 is the same rerun without those checks; version 1.0.0 holds the superseded run of PART 1. Cite a version tag and not the branch, because the branch moves.
 
 PART 0 — Rerun after the cleaning fix (defect R-70; this part wins over PART 1 wherever they differ)
 
