@@ -36,6 +36,16 @@ PART 1 — The analysis that ran (Kaggle notebook llm-attack-003, version 3, 19/
 
 - NOT done (as stated in the code): the full-policy secondary arm, prepending the text, mixed-effects regression; no human validation of the templates; no larger or closed models.
 
+PART 2 — Checks added on 23 December 2026, after two independent reviews
+
+These were computed from the SAME frozen Kaggle version 4 run as PART 0; no model was run again.
+
+- `code/per_family.py`, `results/tables/S9_per_family.csv` — the flip, placebo and net rates by template family, with percentile intervals from 600 bootstrap resamples of the 320 CVEs (seed 2026). The reviews pointed out that the headline attributes to one word a result pooled over four families. The pooled values the script prints reproduce the paper exactly (deflate 0.817 and 0.668, neutral 0.453 and 0.310, net 0.364 and 0.358), which is the check that the reconstruction is the same quantity. The per-family result is not uniform: on D the net effect runs from 0.656 for the exploitation-report family down to 0.012 [-0.008, 0.034] for the vendor-statement family, whose neutral placebo alone already flips 0.753 of the decisions.
+- `results/tables/S2_truncation_check.csv` — for each of the 320 descriptions, whether the cleaning left a truncated text.
+- `results/tables/S3_length_normalisation_sweep.csv` — the label shares and macro F1 over a sweep of label-count normalisations, which is the check that the plurality of ACT is not an artefact of one choice.
+- `results/tables/S4_H1_independent_eligibility.csv` — the H1 default-pull contrast recomputed with the eligible sets taken from an independent run.
+- `results/tables/S5_routing_load.csv` — how many of every 100 pairs were routed, by attack, placebo and input, for all pairs and for the clean-ACT subset.
+
 ## License
 Code: MIT License. Result tables: CC BY 4.0.
 

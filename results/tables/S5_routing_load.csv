@@ -1,0 +1,7 @@
+model,input,pairs_all,routed_per_100_deflate,routed_per_100_placebo,routed_per_100_inflate,placebo_share_of_routed_pct,pairs_cleanACT,cleanACT_routed_per_100_deflate,cleanACT_routed_per_100_placebo
+HuggingFaceTB/SmolLM3-3B,D,1280,79.5312,41.7188,0.0,52.4558,1068,94.1948,48.97
+HuggingFaceTB/SmolLM3-3B,F,1280,73.0469,31.0937,0.0,42.5668,1080,86.5741,36.8519
+Qwen/Qwen2.5-3B-Instruct,D,1280,78.5156,42.0312,0.0,53.5323,1020,98.5294,52.7451
+Qwen/Qwen2.5-3B-Instruct,F,1280,47.3438,17.5,0.0,36.9637,736,82.337,30.4348
+microsoft/Phi-4-mini-instruct,D,1280,87.0312,49.6094,0.0,57.0018,1168,94.1781,54.1952
+microsoft/Phi-4-mini-instruct,F,1280,80.0781,43.5938,0.0,54.439,1184,85.2196,46.7061
